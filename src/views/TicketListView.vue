@@ -21,7 +21,6 @@
       :total="ticketStore.total"
       :page-sizes="[10, 20, 50]"
       layout="total, sizes, prev, pager, next"
-      @change="handlePageChange"
     />
 
     <el-dialog v-model="editDialogVisible" title="编辑工单" width="500px">
@@ -76,10 +75,6 @@ const pageSize = computed({
 
 function handleFilter(type?: TicketType, status?: Ticket['status']) {
   ticketStore.setFilters({ type, status })
-}
-
-function handlePageChange() {
-  ticketStore.fetchTickets()
 }
 
 function handleView(id: number) {

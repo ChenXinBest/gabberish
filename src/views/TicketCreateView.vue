@@ -28,6 +28,7 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTicketStore } from '@/stores/ticket'
+import type { TicketType } from '@/types/api'
 
 const router = useRouter()
 const ticketStore = useTicketStore()
@@ -36,7 +37,7 @@ const loading = ref(false)
 
 const form = reactive({
   title: '',
-  type: '' as 'bug' | 'feature' | 'improvement' | 'data-operation',
+  type: '' as TicketType,
   description: '',
 })
 
